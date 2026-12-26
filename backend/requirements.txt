@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pandas
+numpy
+scipy
+plotly
+google-genai
+python-dotenv
+pydantic
+pydantic-settings
