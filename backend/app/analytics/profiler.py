@@ -65,26 +65,53 @@ def build_charts(df: pd.DataFrame) -> list[dict]:
             title="Missing values by column",
             labels={"x": "Column", "y": "Missing records"},
         )
-        charts.append({"title": "Missing values", "figure": fig.to_dict()})
+        charts.append({
+            "title": "Missing values",
+            "figure": json.loads(fig.to_json()),
+        })
 
     for col in numeric_cols[:4]:
         sample = df[col].dropna()
         if len(sample):
             fig = px.histogram(sample, x=col, marginal="box", title=f"Distribution of {col}")
-            charts.append({"title": f"Distribution: {col}", "figure": fig.to_dict()})
+            charts.append({
+                "title": f"Distribution: {col}",
+                "figure": json.loads(fig.to_json()),
+            })
 
     for col in categorical_cols[:4]:
         counts = df[col].astype("string").fillna("(missing)").value_counts().head(MAX_CATEGORIES)
         chart_df = counts.rename_axis("Category").reset_index(name="Count")
         fig = px.bar(chart_df, x="Category", y="Count", title=f"Top categories: {col}")
-        charts.append({"title": f"Top categories: {col}", "figure": fig.to_dict()})
+        charts.append({
+            "title": f"Top categories: {col}",
+            "figure": json.loads(fig.to_json()),
+        })
+
         if df[col].nunique(dropna=True) <= 8 and df[col].nunique(dropna=True) > 1:
-            pie = px.pie(chart_df, names="Category", values="Count", title=f"Composition: {col}", hole=0.35)
-            charts.append({"title": f"Composition: {col}", "figure": pie.to_dict()})
+            pie = px.pie(
+                chart_df,
+                names="Category",
+                values="Count",
+                title=f"Composition: {col}",
+                hole=0.35,
+            )
+            charts.append({
+                "title": f"Composition: {col}",
+                "figure": json.loads(pie.to_json()),
+            })
 
     if len(numeric_cols) >= 2:
         corr = df[numeric_cols].corr()
-        heat = px.imshow(corr, text_auto=".2f", title="Numerical correlation heatmap", aspect="auto")
-        charts.append({"title": "Correlation heatmap", "figure": heat.to_dict()})
+        heat = px.imshow(
+            corr,
+            text_auto=".2f",
+            title="Numerical correlation heatmap",
+            aspect="auto",
+        )
+        charts.append({
+            "title": "Correlation heatmap",
+            "figure": json.loads(heat.to_json()),
+        })
 
     return charts[:MAX_CHARTS]
