@@ -1,4 +1,4 @@
-# InsightIQ — AI-Powered Data Analytics Platform
+# InsightIQ
 
 <p align="center">
 
