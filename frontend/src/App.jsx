@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import Plot from "react-plotly.js";
+import ReactMarkdown from "react-markdown";
 import {
   Activity,
   BarChart3,
@@ -305,13 +306,15 @@ export default function App() {
               <Sparkles size={22} />
             </div>
 
-            <pre>
-              {report ||
-                error ||
-                (profile
-                  ? "Generating report…"
-                  : "Upload and analyze a CSV from Overview to generate the analyst report.")}
-            </pre>
+           <div className="report-content">
+  <ReactMarkdown>
+    {report ||
+      error ||
+      (profile
+        ? "Generating report…"
+        : "Upload and analyze a CSV from Overview to generate the analyst report.")}
+  </ReactMarkdown>
+</div>
           </section>
         )}
 
