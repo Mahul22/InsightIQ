@@ -103,12 +103,12 @@ export default function App() {
 
         <div className="side-note">
           <ShieldCheck size={17} />
-          <span>API credentials stay on the backend.</span>
+          <span>Secure by Design. Intelligent by Nature.</span>
         </div>
         <div className="sidebar-bottom">
           AI DATA INTELLIGENCE
           <br />
-          <span>Early access · v0.1</span>
+          <span>Think Deeper. Analyze Smarter.</span>
         </div>
       </aside>
 
@@ -121,9 +121,6 @@ export default function App() {
             <h1>
               {activePage === "overview" ? "Analytics overview" : "Analyst report"}
             </h1>
-          </div>
-          <div className="status">
-            <span className="status-dot" /> SYSTEM READY
           </div>
         </header>
 
@@ -177,7 +174,7 @@ export default function App() {
 
               <div className="upload-actions">
                 <span className="muted">
-                  Your dataset is processed by the backend.
+
                 </span>
                 <button
                   disabled={!file || busy}
