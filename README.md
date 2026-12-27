@@ -560,13 +560,3 @@ No license has been specified for this repository yet.
 Until a license is added, the project should not be assumed to permit unrestricted redistribution or modification.
 
 ---
-
-<p align="center">
-
-  **InsightIQ**
-
-  *Discover More. Expose Less.*
-
-  Built with curiosity, engineered with intelligence. 
-
-</p>
