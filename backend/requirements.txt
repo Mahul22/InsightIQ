@@ -9,3 +9,5 @@ google-genai
 python-dotenv
 pydantic
 pydantic-settings
+bcrypt
+PyJWT
