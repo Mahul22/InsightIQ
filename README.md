@@ -14,7 +14,7 @@
 
 **InsightIQ** is an AI-powered automated data analytics platform designed to simplify exploratory data analysis and make data-driven insights more accessible for all.
 
-Built with React and FastAPI, InsightIQ enables users to upload CSV datasets, automatically generate comprehensive statistical profiles, explore interactive visualizations, and obtain AI-generated analytical reports.
+Built with React and FastAPI, InsightIQ enables users to upload CSV datasets, automatically generate comprehensive statistical profiles, explore interactive visualizations and obtain AI-generated analytical reports.
 
 The platform combines deterministic Python-based data processing with Generative AI to turn complex datasets into understandable insights without requiring users to manually write analysis scripts.
 
